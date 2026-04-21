@@ -26,8 +26,8 @@ class Cookie {
   }
 
   static getCookie(cookie: string) {
-    var cookies: Array<string> = document.cookie.split("; ");
-    var foundCookie = cookies.find((row) => row.startsWith(`${cookie}`));
+    const cookies: Array<string> = document.cookie.split("; ");
+    const foundCookie = cookies.find((row) => row.startsWith(`${cookie}=`));
 
     if (!foundCookie) {
       return undefined;

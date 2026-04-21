@@ -1,8 +1,6 @@
 const NUMERICAL = /^[0-9]+$/;
 
 (function initialize() {
-  Cookie.setupCookies();
-
   let node: HTMLInputElement = <HTMLInputElement>(
     document.getElementById('settingTabs')
   );
@@ -133,7 +131,7 @@ function message(text: string) {
   const message = document.getElementById('message');
 
   container.classList.add('show');
-  message.innerHTML = text;
+  message.textContent = text;
   setTimeout(hideMessage, 1250);
 }
 
@@ -142,14 +140,14 @@ function hideMessage() {
   container.classList.remove('show');
 }
 
-const saveAs = (blob : Blob, name : string) => {
-  const a : any = document.createElementNS('http://www.w3.org/1999/xhtml', 'a')
-  a.download = name
-  a.rel = 'noopener'
-  a.href = URL.createObjectURL(blob)
+const saveAs = (blob: Blob, name: string) => {
+  const a = <HTMLAnchorElement>document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
+  a.download = name;
+  a.rel = 'noopener';
+  a.href = URL.createObjectURL(blob);
 
-  setTimeout(() => URL.revokeObjectURL(a.href), 40 /* sec */ * 1000)
-  setTimeout(() => a.click(), 0)
+  setTimeout(() => URL.revokeObjectURL(a.href), 40_000);
+  setTimeout(() => a.click(), 0);
 }
 
 function createSliceButtons(text: Transformer) {
@@ -162,12 +160,12 @@ function createSliceButtons(text: Transformer) {
   for (let i = 0; i < Math.ceil(lines / size); i++) {
     const node = document.createElement('div');
     node.classList.add('copyButton');
-    node.innerHTML = String(i + 1);
+    node.textContent = String(i + 1);
     node.setAttribute('slice', String(i + 1));
 
     const tooltip = document.createElement('span');
     tooltip.className = 'copyTooltip';
-    tooltip.innerHTML = getSlicedText(node).replace(/(\r\n|\n|\r)/g, "<br>");
+    tooltip.innerHTML = Transformer.escapeHtml(getSlicedText(node)).replace(/(\r\n|\n|\r)/g, "<br>");
 
     node.appendChild(tooltip);
     container.appendChild(node);

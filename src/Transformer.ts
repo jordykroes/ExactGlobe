@@ -47,10 +47,6 @@ class Transformer {
     return text;
   }
 
-  getCharacterLength(text: string): number {
-    return [...text].length;
-  }
-
   applyTabsToSpaces(repetition: number) {
     this.inputText = this.inputText.replace(/\t/gm, " ".repeat(repetition));
   }
@@ -61,7 +57,7 @@ class Transformer {
   }
 
   applyCRLF() {
-    this.inputText = this.inputText.replace(/(\n|\r)/gm, "\r\n");
+    this.inputText = this.inputText.replace(/\r\n|\r|\n/g, "\r\n");
   }
 
   setText(inputText: string) {
@@ -72,13 +68,17 @@ class Transformer {
     return this.inputText;
   }
 
-  getEscapedText() {
-    return this.inputText
+  static escapeHtml(text: string): string {
+    return text
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  getEscapedText() {
+    return Transformer.escapeHtml(this.inputText);
   }
 
   getNewLines() {
@@ -94,7 +94,7 @@ class Transformer {
 
   getSlice(index: number, linesPerSlice: number) {
     return this.inputText
-      .split("\n")
+      .split(/\r?\n/)
       .slice(index * linesPerSlice, (index + 1) * linesPerSlice)
       .join("\r\n");
   }
